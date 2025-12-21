@@ -1,0 +1,21 @@
+[project]
+name = "donut-tools"
+version = "0.1.0"
+description = "Donut recipe solver tools"
+requires-python = ">=3.13"
+authors = [{ name = "Papa Jefe" }]
+dependencies = [
+    "pandas",
+    "numpy",
+    "scipy",
+    "click",
+]
+
+[tool.setuptools]
+py-modules = ["donut_solver"]
+
+[tool.uv]
+package = true
+
+[project.scripts]
+donut-solver = "donut_solver:solve_recipes"

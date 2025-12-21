@@ -3,50 +3,76 @@ import numpy as np
 import itertools
 from collections import Counter
 import os
+import sys
 import time
+
+import click
 from scipy.special import comb as combinations_with_replacement
 
 # --- CONFIGURATION ---
-INPUT_FILE = '4star_berries.csv'          # File in the same directory
 SELECTION_SIZE = 8                  # Number of items to pick (r)
-MIN_THRESHOLD = 400                  # Threshold ONLY applies to the value(s) that match
+MIN_THRESHOLD = 400                 # Threshold ONLY applies to the value(s) that match
 TARGET_MATCH_COUNT = 2              # E.g., 2 means we need at least 2 identical scores
 REPORT_INTERVAL = 10000             # Report progress every N combinations checked
-MAX_RESULTS = 50                 # Maximum number of results to find before stopping
-
-# New Parameter: The match MUST involve a score from this list.
-# 1. Use a list of one or more scores: e.g., ["Sweet Score"]
-#    - The solver finds a match (e.g., Spicy=60, Sour=60). It only PASSES if 
-#      the Sweet Score is ALSO 60, OR if Sweet Score was listed here.
-# 2. Use "All" to not restrict which scores can be part of the match.
-TARGET_SCORE_NAMES = ["Sour Score"] 
 # ---------------------
 
-def solve_recipes():
-    # 1. Load and Prepare Data
-    if not os.path.exists(INPUT_FILE):
-        print(f"Error: '{INPUT_FILE}' not found. Please verify the file path.")
-        return
 
-    df = pd.read_csv(INPUT_FILE)
+VALID_SCORES = {"Sour", "Sweet", "Bitter", "Spicy", "Fresh"}
+
+
+def validate_scores(ctx, param, value: tuple[str, ...]) -> list[str] | str:
+    """Validate score names, returning either 'All' or a list of score column names."""
+    if len(value) == 1 and value[0].lower() == "all":
+        return "All"
+
+    invalid = [s for s in value if s not in VALID_SCORES]
+    if invalid:
+        raise click.BadParameter(
+            f"Invalid score(s): {invalid}. Valid scores are: {sorted(VALID_SCORES)} or 'All'"
+        )
+
+    return [f"{s} Score" for s in value]
+
+
+@click.command()
+@click.option(
+    "--input-file", "-i",
+    type=click.Choice(["4star", "all"], case_sensitive=False),
+    required=True,
+    help="Input file: '4star' for 4star_berries.csv, 'all' for all_berries.csv",
+)
+@click.option(
+    "--max-results", "-n",
+    type=click.IntRange(min=1),
+    required=True,
+    help="Maximum number of results to find",
+)
+@click.option(
+    "--scores", "-s",
+    multiple=True,
+    required=True,
+    callback=validate_scores,
+    help="Score types to match (Sour/Sweet/Bitter/Spicy/Fresh) or 'All'. Can be specified multiple times.",
+)
+def solve_recipes(input_file: str, max_results: int, scores: list[str] | str):
+    """Find donut recipes matching score criteria."""
+    # Map input file choice to actual filename
+    input_path = "4star_berries.csv" if input_file == "4star" else "all_berries.csv"
+
+    # 1. Load and Prepare Data
+    if not os.path.exists(input_path):
+        raise click.ClickException(f"'{input_path}' not found.")
+
+    df = pd.read_csv(input_path)
     score_columns = ["Sweet Score", "Spicy Score", "Sour Score", "Bitter Score", "Fresh Score"]
-    
-    # 1a. Validate and Set up Target Scores
-    global TARGET_SCORE_NAMES
-    if isinstance(TARGET_SCORE_NAMES, str) and TARGET_SCORE_NAMES.lower() == "all":
-        # If "all" is set, the filter is effectively off.
+
+    # 1a. Set up Target Scores
+    if scores == "All":
         target_score_indices = list(range(len(score_columns)))
         target_score_names_display = "ALL"
-    elif isinstance(TARGET_SCORE_NAMES, list):
-        if not all(name in score_columns for name in TARGET_SCORE_NAMES):
-            print(f"Error: TARGET_SCORE_NAMES contains invalid column names.")
-            print(f"Valid options are: {score_columns}")
-            return
-        target_score_indices = [score_columns.index(name) for name in TARGET_SCORE_NAMES]
-        target_score_names_display = TARGET_SCORE_NAMES
     else:
-        print("Error: TARGET_SCORE_NAMES must be a list of score names or the string 'All'.")
-        return
+        target_score_indices = [score_columns.index(name) for name in scores]
+        target_score_names_display = scores
 
     # Extract data
     items = []
@@ -149,8 +175,8 @@ def solve_recipes():
             print("=" * 50)
             
             # Optional: Stop after hitting max results
-            if matches_found >= MAX_RESULTS:
-                print(f"\n(Stopping after {MAX_RESULTS} results.)")
+            if matches_found >= max_results:
+                print(f"\n(Stopping after {max_results} results.)")
                 break
 
     # Final Summary
@@ -161,8 +187,4 @@ def solve_recipes():
     print("#" * 50)
 
 if __name__ == "__main__":
-    try:
-        solve_recipes()
-    except Exception as e:
-        print(f"\nAn error occurred: {e}")
-        print("Please ensure you have installed the necessary libraries: pip install pandas numpy scipy")
+    solve_recipes()
