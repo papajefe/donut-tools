@@ -1,0 +1,346 @@
+{
+  "version": 1,
+  "berry_count": 33,
+  "total_combinations": 76904685,
+  "filtered_count": 13452973,
+  "threshold": 420,
+  "berries": [
+    {
+      "name": "Hyper Cheri Berry",
+      "scores": [
+        0,
+        40,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Hyper Chesto Berry",
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        40
+      ]
+    },
+    {
+      "name": "Hyper Pecha Berry",
+      "scores": [
+        40,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Hyper Rawst Berry",
+      "scores": [
+        0,
+        0,
+        0,
+        40,
+        0
+      ]
+    },
+    {
+      "name": "Hyper Aspear Berry",
+      "scores": [
+        0,
+        0,
+        40,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Hyper Oran Berry",
+      "scores": [
+        10,
+        20,
+        15,
+        15,
+        0
+      ]
+    },
+    {
+      "name": "Hyper Persim Berry",
+      "scores": [
+        0,
+        15,
+        15,
+        10,
+        20
+      ]
+    },
+    {
+      "name": "Hyper Lum Berry",
+      "scores": [
+        20,
+        15,
+        10,
+        0,
+        15
+      ]
+    },
+    {
+      "name": "Hyper Sitrus Berry",
+      "scores": [
+        15,
+        10,
+        0,
+        20,
+        15
+      ]
+    },
+    {
+      "name": "Hyper Pomeg Berry",
+      "scores": [
+        30,
+        35,
+        0,
+        0,
+        5
+      ]
+    },
+    {
+      "name": "Hyper Kelpsy Berry",
+      "scores": [
+        5,
+        0,
+        0,
+        30,
+        35
+      ]
+    },
+    {
+      "name": "Hyper Qualot Berry",
+      "scores": [
+        35,
+        0,
+        30,
+        5,
+        0
+      ]
+    },
+    {
+      "name": "Hyper Hondew Berry",
+      "scores": [
+        0,
+        5,
+        35,
+        0,
+        30
+      ]
+    },
+    {
+      "name": "Hyper Grepa Berry",
+      "scores": [
+        0,
+        60,
+        25,
+        0,
+        5
+      ]
+    },
+    {
+      "name": "Hyper Tamato Berry",
+      "scores": [
+        5,
+        25,
+        0,
+        0,
+        60
+      ]
+    },
+    {
+      "name": "Hyper Occa Berry",
+      "scores": [
+        60,
+        0,
+        0,
+        5,
+        25
+      ]
+    },
+    {
+      "name": "Hyper Passho Berry",
+      "scores": [
+        25,
+        0,
+        5,
+        60,
+        0
+      ]
+    },
+    {
+      "name": "Hyper Wacan Berry",
+      "scores": [
+        0,
+        5,
+        60,
+        25,
+        0
+      ]
+    },
+    {
+      "name": "Hyper Rindo Berry",
+      "scores": [
+        15,
+        55,
+        0,
+        5,
+        25
+      ]
+    },
+    {
+      "name": "Hyper Yache Berry",
+      "scores": [
+        25,
+        0,
+        5,
+        15,
+        55
+      ]
+    },
+    {
+      "name": "Hyper Chople Berry",
+      "scores": [
+        55,
+        5,
+        15,
+        25,
+        0
+      ]
+    },
+    {
+      "name": "Hyper Kebia Berry",
+      "scores": [
+        0,
+        15,
+        25,
+        55,
+        5
+      ]
+    },
+    {
+      "name": "Hyper Shuca Berry",
+      "scores": [
+        5,
+        25,
+        55,
+        0,
+        15
+      ]
+    },
+    {
+      "name": "Hyper Coba Berry",
+      "scores": [
+        10,
+        95,
+        0,
+        10,
+        5
+      ]
+    },
+    {
+      "name": "Hyper Payapa Berry",
+      "scores": [
+        5,
+        0,
+        10,
+        10,
+        95
+      ]
+    },
+    {
+      "name": "Hyper Tanga Berry",
+      "scores": [
+        95,
+        10,
+        10,
+        5,
+        0
+      ]
+    },
+    {
+      "name": "Hyper Charti Berry",
+      "scores": [
+        0,
+        10,
+        5,
+        95,
+        10
+      ]
+    },
+    {
+      "name": "Hyper Kasib Berry",
+      "scores": [
+        10,
+        5,
+        95,
+        0,
+        10
+      ]
+    },
+    {
+      "name": "Hyper Haban Berry",
+      "scores": [
+        85,
+        0,
+        0,
+        0,
+        65
+      ]
+    },
+    {
+      "name": "Hyper Colbur Berry",
+      "scores": [
+        0,
+        0,
+        65,
+        0,
+        85
+      ]
+    },
+    {
+      "name": "Hyper Babiri Berry",
+      "scores": [
+        0,
+        0,
+        65,
+        85,
+        0
+      ]
+    },
+    {
+      "name": "Hyper Chilan Berry",
+      "scores": [
+        0,
+        85,
+        0,
+        65,
+        0
+      ]
+    },
+    {
+      "name": "Hyper Roseli Berry",
+      "scores": [
+        0,
+        65,
+        85,
+        0,
+        0
+      ]
+    }
+  ],
+  "flavors": [
+    "sweet",
+    "spicy",
+    "sour",
+    "bitter",
+    "fresh"
+  ]
+}
