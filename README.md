@@ -16,25 +16,28 @@ uv run donut-solver --help
 ## Usage
 
 ```bash
-uv run donut-solver -i <input-file> -n <max-results> -s <scores>
+uv run donut-solver [options]
 ```
 
 ### Options
 
-| Option | Description |
-|--------|-------------|
-| `-i, --input-file` | Input file: `4star` for 4star_berries.csv, `all` for all_berries.csv |
-| `-n, --max-results` | Maximum number of results to find (must be >= 1) |
-| `-s, --scores` | Score types to match. Can be specified multiple times. Valid values: `Sour`, `Sweet`, `Bitter`, `Spicy`, `Fresh`, or `All` |
+| Option | Default | Description |
+|--------|---------|-------------|
+| `-i, --input-file` | `4star` | Input file: `4star` for 4star_berries.csv, `all` for all_berries.csv |
+| `-n, --max-results` | `10` | Maximum number of results to find |
+| `-s, --scores` | `All` | Score types to match: `Sour`, `Sweet`, `Bitter`, `Spicy`, `Fresh`, or `All` |
 
 ### Examples
 
 ```bash
+# Run with defaults (4-star berries, 10 results, all scores)
+uv run donut-solver
+
 # Find 50 recipes using 4-star berries, matching on Sour scores
 uv run donut-solver -i 4star -n 50 -s Sour
 
 # Find 10 recipes using all berries, matching on Sweet and Spicy scores
-uv run donut-solver -i all -n 10 -s Sweet -s Spicy
+uv run donut-solver -i all -n 10 -s Sweet Spicy
 
 # Find 5 recipes matching any score type
 uv run donut-solver -i 4star -n 5 -s All

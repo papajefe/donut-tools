@@ -1,12 +1,12 @@
-import pandas as pd
-import numpy as np
+import argparse
 import itertools
-from collections import Counter
 import os
 import sys
 import time
+from collections import Counter
 
-import click
+import numpy as np
+import pandas as pd
 from scipy.special import comb as combinations_with_replacement
 
 # --- CONFIGURATION ---
@@ -20,40 +20,20 @@ REPORT_INTERVAL = 10000             # Report progress every N combinations check
 VALID_SCORES = {"Sour", "Sweet", "Bitter", "Spicy", "Fresh"}
 
 
-def validate_scores(ctx, param, value: tuple[str, ...]) -> list[str] | str:
+def validate_scores(values: list[str]) -> list[str] | str:
     """Validate score names, returning either 'All' or a list of score column names."""
-    if len(value) == 1 and value[0].lower() == "all":
+    if len(values) == 1 and values[0].lower() == "all":
         return "All"
 
-    invalid = [s for s in value if s not in VALID_SCORES]
+    invalid = [s for s in values if s not in VALID_SCORES]
     if invalid:
-        raise click.BadParameter(
+        raise argparse.ArgumentTypeError(
             f"Invalid score(s): {invalid}. Valid scores are: {sorted(VALID_SCORES)} or 'All'"
         )
 
-    return [f"{s} Score" for s in value]
+    return [f"{s} Score" for s in values]
 
 
-@click.command()
-@click.option(
-    "--input-file", "-i",
-    type=click.Choice(["4star", "all"], case_sensitive=False),
-    required=True,
-    help="Input file: '4star' for 4star_berries.csv, 'all' for all_berries.csv",
-)
-@click.option(
-    "--max-results", "-n",
-    type=click.IntRange(min=1),
-    required=True,
-    help="Maximum number of results to find",
-)
-@click.option(
-    "--scores", "-s",
-    multiple=True,
-    required=True,
-    callback=validate_scores,
-    help="Score types to match (Sour/Sweet/Bitter/Spicy/Fresh) or 'All'. Can be specified multiple times.",
-)
 def solve_recipes(input_file: str, max_results: int, scores: list[str] | str):
     """Find donut recipes matching score criteria."""
     # Map input file choice to actual filename
@@ -61,7 +41,7 @@ def solve_recipes(input_file: str, max_results: int, scores: list[str] | str):
 
     # 1. Load and Prepare Data
     if not os.path.exists(input_path):
-        raise click.ClickException(f"'{input_path}' not found.")
+        sys.exit(f"Error: '{input_path}' not found.")
 
     df = pd.read_csv(input_path)
     score_columns = ["Sweet Score", "Spicy Score", "Sour Score", "Bitter Score", "Fresh Score"]
@@ -186,5 +166,35 @@ def solve_recipes(input_file: str, max_results: int, scores: list[str] | str):
     print(f"Total recipes found: {matches_found}")
     print("#" * 50)
 
+def main():
+    parser = argparse.ArgumentParser(description="Find donut recipes matching score criteria.")
+    parser.add_argument(
+        "--input-file", "-i",
+        choices=["4star", "all"],
+        default="4star",
+        help="Input file: '4star' for 4star_berries.csv, 'all' for all_berries.csv (default: 4star)",
+    )
+    parser.add_argument(
+        "--max-results", "-n",
+        type=int,
+        default=10,
+        help="Maximum number of results to find (default: 10)",
+    )
+    parser.add_argument(
+        "--scores", "-s",
+        nargs="+",
+        default=["All"],
+        help="Score types to match (Sour/Sweet/Bitter/Spicy/Fresh) or 'All' (default: All)",
+    )
+
+    args = parser.parse_args()
+
+    if args.max_results < 1:
+        parser.error("--max-results must be >= 1")
+
+    scores = validate_scores(args.scores)
+    solve_recipes(args.input_file, args.max_results, scores)
+
+
 if __name__ == "__main__":
-    solve_recipes()
+    main()

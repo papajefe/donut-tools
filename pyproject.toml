@@ -8,7 +8,6 @@ dependencies = [
     "pandas",
     "numpy",
     "scipy",
-    "click",
 ]
 
 [tool.setuptools]
@@ -18,4 +17,4 @@ py-modules = ["donut_solver"]
 package = true
 
 [project.scripts]
-donut-solver = "donut_solver:solve_recipes"
+donut-solver = "donut_solver:main"
